@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>宝宝成长记录</title>
+  <meta name="theme-color" content="#fb7185">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="宝宝成长记">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 口令进入页 -->
+  <div id="gate" class="gate hidden">
+    <div class="gate-card">
+      <div class="gate-logo" aria-hidden="true">👶</div>
+      <h1>宝宝成长记录</h1>
+      <p id="gate-msg" class="gate-msg">请输入共享口令</p>
+      <form id="gate-form" autocomplete="off">
+        <input id="gate-code" type="password" placeholder="共享口令" required>
+        <button type="submit" class="btn-primary">进入</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <h1>宝宝成长记录</h1>
+      <div class="topbar-actions">
+        <button id="btn-export" class="btn-ghost" type="button" title="导出全部记录为 JSON 文件">导出</button>
+        <button id="btn-logout" class="btn-ghost" type="button" title="清除本机保存的口令并退出">退出</button>
+      </div>
+    </header>
+
+    <div class="filters">
+      <div id="chips" class="chips">
+        <button class="chip active" type="button" data-cat="all">全部</button>
+        <button class="chip" type="button" data-cat="milestone">🌟 里程碑</button>
+        <button class="chip" type="button" data-cat="health">🩺 健康</button>
+        <button class="chip" type="button" data-cat="daily">📝 日常</button>
+        <button class="chip" type="button" data-cat="other">🔖 其他</button>
+      </div>
+      <input id="search" type="search" placeholder="搜索标题或内容…">
+    </div>
+
+    <main id="timeline"></main>
+    <p id="empty-tip" class="empty-tip hidden">还没有记录，点右下角 ＋ 记下第一条吧 🍼</p>
+
+    <button id="fab" class="fab" type="button" title="快速记录">＋</button>
+  </div>
+
+  <!-- 记录表单（新增 / 编辑共用） -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="modal-title">快速记录</h2>
+      <form id="event-form">
+        <label>日期
+          <input id="f-date" type="date" required>
+        </label>
+        <label>分类
+          <select id="f-category">
+            <option value="daily">📝 日常</option>
+            <option value="milestone">🌟 里程碑</option>
+            <option value="health">🩺 健康</option>
+            <option value="other">🔖 其他</option>
+          </select>
+        </label>
+        <label>标题
+          <input id="f-title" type="text" maxlength="60" placeholder="如：第一次翻身" required>
+        </label>
+        <label>详情（可空）
+          <textarea id="f-body" rows="3" maxlength="2000" placeholder="想多写一点就写在这里"></textarea>
+        </label>
+        <label>记录人
+          <input id="f-recorder" type="text" maxlength="20" placeholder="如：妈妈（会记住您上次的填写）">
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel" class="btn-ghost">取消</button>
+          <button type="submit" class="btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="loading" class="loading hidden"><div class="spinner" aria-hidden="true"></div><span>加载中…</span></div>
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
