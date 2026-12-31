@@ -6,7 +6,7 @@
 - 🗄️ 数据库脚本：`supabase/setup.sql`（建表＋安全封锁）、`supabase/set-access-code.sql`（设口令，不含明文）
 - 🔧 口令哈希工具：`tools/hash-access-code.ps1`（离线运行，口令不出本机）
 - 💓 保活工作流：`.github/workflows/keepalive.yml`（每周轻碰一次，防闲置暂停）
-- 🎨 图标生成器：`scripts/make-icons.mjs`（`node scripts/make-icons.mjs` 可重新生成根目录两个 PNG）
+- 🎨 主屏幕图标：根目录 `icon-192.png` / `icon-512.png`，现为 Twitter 开源 emoji「👶」高清图（Twemoji，CC-BY 4.0，奶油暖色圆角底）。`scripts/make-icons.mjs` 是旧款生成器已停用，**不要再运行**，否则会把新图标覆盖回旧样式；换图标直接替换这两张 PNG 即可。
 
 ## 文件一览
 
